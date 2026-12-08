@@ -16,6 +16,8 @@
 | 7 | Nâng cao | 0/6 | ⏳ Chưa bắt đầu |
 | – | Capstone | 0/1 | ⏳ Chưa bắt đầu |
 
+🎓 Chứng nhận khi xong khoá: [CERTIFICATE.md](CERTIFICATE.md)
+
 Tiến độ tổng: **3/43 bài (~7%)**. Phase 1 đạt 20%.
 
 ## Đã hoàn thành
