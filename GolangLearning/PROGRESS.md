@@ -20,6 +20,98 @@
 
 Tiến độ tổng: **3/43 bài (~7%)**. Phase 1 đạt 20%.
 
+## Chi tiết từng bài
+
+### Phase 0: Setup
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 0 | Setup | `go version`, VSCode + extension Go, Hello World | ✅ Xong | 2026-12-08 |
+
+### Phase 1: Ngôn ngữ cốt lõi (2/10)
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 1.1 | Biến, kiểu, hằng | `FtoC`, `Weekday` (iota) | ✅ Xong | 2026-12-08 |
+| 1.2 | Control flow | `FizzBuzz`, `WordCount` | ✅ Xong | 2026-12-08 |
+| 1.3 | Function | `Divide`, `Sum`, `Counter`, `Trace` (defer) | 👉 Bài kế tiếp | – |
+| 1.4 | Array, Slice, Map | `Stack`, `Dedup`, `Clone` | ⏳ Chưa làm | – |
+| 1.5 | String, rune, byte | `Reverse` (tiếng Việt), `RuneCount`, `Join` | ⏳ Chưa làm | – |
+| 1.6 | Pointer | `Swap`, `Increment`, `AppendTo` | ⏳ Chưa làm | – |
+| 1.7 | Struct và Method | `Account` | ⏳ Chưa làm | – |
+| 1.8 | Interface | `Area/Perimeter`, `TotalArea`, `Describe` | ⏳ Chưa làm | – |
+| 1.9 | Error handling | `FindUser`, `Validate` | ⏳ Chưa làm | – |
+| 1.10 | Package và module | `mathx.Clamp`, `mathx.Max` | ⏳ Chưa làm | – |
+| DA 1 | Dự án: Todo CLI (không tính vào 43 bài) | `p1-basics/todo-cli/` | ⏳ Chưa làm | – |
+
+### Phase 2: Trung cấp
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 2.1 | Composition thay vì Inheritance | `Service` nhúng `Logger` | ⏳ Chưa làm | – |
+| 2.2 | Generics | `Map`, `Filter`, `Reduce`, `Set[T]` | ⏳ Chưa làm | – |
+| 2.3 | Stdlib thiết yếu | Xử lý dữ liệu qua `io.Reader` | ⏳ Chưa làm | – |
+| 2.4 | Testing | Tự viết test table-driven cho `Slugify` + benchmark | ⏳ Chưa làm | – |
+
+### Phase 3: Concurrency
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 3.1 | Goroutine | `FetchAll` gọi song song | ⏳ Chưa làm | – |
+| 3.2 | Channel | Pipeline `Gen -> Square -> Sum` | ⏳ Chưa làm | – |
+| 3.3 | select | `FirstResult` có timeout | ⏳ Chưa làm | – |
+| 3.4 | sync | `SafeCounter`, `Cache` (chạy `-race`) | ⏳ Chưa làm | – |
+| 3.5 | context | `SlowOp`, `Stream` không leak | ⏳ Chưa làm | – |
+| 3.6 | Pattern + lỗi hay gặp | `WorkerPool` | ⏳ Chưa làm | – |
+| DA 3 | Dự án: Concurrent crawler (không tính vào 43 bài) | `p3-concurrency/crawler/` | ⏳ Chưa làm | – |
+
+### Phase 4: HTTP API
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 4.1 | net/http | `todo-api/` in-memory | ⏳ Chưa làm | – |
+| 4.2 | Request/Response |  | ⏳ Chưa làm | – |
+| 4.3 | Middleware |  | ⏳ Chưa làm | – |
+| 4.4 | Router |  | ⏳ Chưa làm | – |
+| 4.5 | Config + graceful shutdown |  | ⏳ Chưa làm | – |
+
+### Phase 5: Database
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 5.1 | database/sql |  | ⏳ Chưa làm | – |
+| 5.2 | sqlc / sqlx / GORM |  | ⏳ Chưa làm | – |
+| 5.3 | Migration |  | ⏳ Chưa làm | – |
+| 5.4 | Transaction | Todo API + Postgres | ⏳ Chưa làm | – |
+
+### Phase 6: Production-ready
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 6.1 | Cấu trúc |  | ⏳ Chưa làm | – |
+| 6.2 | Auth |  | ⏳ Chưa làm | – |
+| 6.3 | Logging + lỗi |  | ⏳ Chưa làm | – |
+| 6.4 | API docs |  | ⏳ Chưa làm | – |
+| 6.5 | Test nâng cao |  | ⏳ Chưa làm | – |
+| 6.6 | Docker + CI |  | ⏳ Chưa làm | – |
+
+### Phase 7: Nâng cao
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| 7.1 | Redis | Cache `GET /todos/{id}`, rate limit | ⏳ Chưa làm | – |
+| 7.2 | Queue/Job | Worker gửi email, retry 3 lần, DLQ | ⏳ Chưa làm | – |
+| 7.3 | gRPC | Tách `auth` thành service gRPC | ⏳ Chưa làm | – |
+| 7.4 | Profiling | Tìm bottleneck bằng pprof + benchmark | ⏳ Chưa làm | – |
+| 7.5 | Observability | Dashboard Grafana 3 panel | ⏳ Chưa làm | – |
+| 7.6 | Kiến trúc | Viết ADR 1 trang cho capstone | ⏳ Chưa làm | – |
+
+### Capstone
+
+| Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
+|---|---|---|---|---|
+| C | Capstone: Mini Wallet/E-commerce API | JWT + RBAC, Postgres, Redis, worker queue | ⏳ Chưa làm | – |
+
 ## Đã hoàn thành
 
 ### 1.1 Biến, kiểu, hằng (2026-12-08): đạt
