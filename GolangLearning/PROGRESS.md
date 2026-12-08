@@ -6,15 +6,15 @@
 
 | Phase | Nội dung | Bài xong | Trạng thái |
 |---|---|---|---|
-| 0 | Setup | 1/1 (Go 1.26.6 đã cài) | Xong |
-| 1 | Ngôn ngữ cốt lõi | 1/10 | Đang học |
-| 2 | Trung cấp | 0/4 | Chưa bắt đầu |
-| 3 | Concurrency | 0/6 | Chưa bắt đầu |
-| 4 | HTTP API | 0/5 | Chưa bắt đầu |
-| 5 | Database | 0/4 | Chưa bắt đầu |
-| 6 | Production-ready | 0/6 | Chưa bắt đầu |
-| 7 | Nâng cao | 0/6 | Chưa bắt đầu |
-| – | Capstone | 0/1 | Chưa bắt đầu |
+| 0 | Setup | 1/1 (Go 1.26.6 đã cài) | ✅ Xong |
+| 1 | Ngôn ngữ cốt lõi | 1/10 | 🚧 Đang học |
+| 2 | Trung cấp | 0/4 | ⏳ Chưa bắt đầu |
+| 3 | Concurrency | 0/6 | ⏳ Chưa bắt đầu |
+| 4 | HTTP API | 0/5 | ⏳ Chưa bắt đầu |
+| 5 | Database | 0/4 | ⏳ Chưa bắt đầu |
+| 6 | Production-ready | 0/6 | ⏳ Chưa bắt đầu |
+| 7 | Nâng cao | 0/6 | ⏳ Chưa bắt đầu |
+| – | Capstone | 0/1 | ⏳ Chưa bắt đầu |
 
 Tiến độ tổng: **2/43 bài (~5%)**. Phase 1 đạt 10%.
 
