@@ -1,13 +1,13 @@
 # Báo cáo tiến độ học Go
 
-**Cập nhật:** 2026-12-08 · **Mục tiêu:** viết API Backend bằng Go · **Lộ trình:** ~10–12 tuần (xem [README.md](README.md))
+**Cập nhật:** 2026-12-11 · **Mục tiêu:** viết API Backend bằng Go · **Lộ trình:** ~10–12 tuần (xem [README.md](README.md))
 
 ## Tổng quan
 
 | Phase | Nội dung | Bài xong | Trạng thái |
 |---|---|---|---|
 | 0 | Setup | 1/1 (Go 1.26.6 đã cài) | ✅ Xong |
-| 1 | Ngôn ngữ cốt lõi | 2/10 | 🚧 Đang học |
+| 1 | Ngôn ngữ cốt lõi | 3/10 | 🚧 Đang học |
 | 2 | Trung cấp | 0/4 | ⏳ Chưa bắt đầu |
 | 3 | Concurrency | 0/6 | ⏳ Chưa bắt đầu |
 | 4 | HTTP API | 0/5 | ⏳ Chưa bắt đầu |
@@ -18,7 +18,7 @@
 
 🎓 Chứng nhận khi xong khoá: [CERTIFICATE.md](CERTIFICATE.md)
 
-Tiến độ tổng: **3/43 bài (~7%)**. Phase 1 đạt 20%.
+Tiến độ tổng: **4/43 bài (~9%)**. Phase 1 đạt 30%.
 
 ## Chi tiết từng bài
 
@@ -28,14 +28,14 @@ Tiến độ tổng: **3/43 bài (~7%)**. Phase 1 đạt 20%.
 |---|---|---|---|---|
 | 0 | Setup | `go version`, VSCode + extension Go, Hello World | ✅ Xong | 2026-12-08 |
 
-### Phase 1: Ngôn ngữ cốt lõi (2/10)
+### Phase 1: Ngôn ngữ cốt lõi (3/10)
 
 | Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
 |---|---|---|---|---|
 | 1.1 | Biến, kiểu, hằng | `FtoC`, `Weekday` (iota) | ✅ Xong | 2026-12-08 |
 | 1.2 | Control flow | `FizzBuzz`, `WordCount` | ✅ Xong | 2026-12-08 |
-| 1.3 | Function | `Divide`, `Sum`, `Counter`, `Trace` (defer) | 👉 Bài kế tiếp | – |
-| 1.4 | Array, Slice, Map | `Stack`, `Dedup`, `Clone` | ⏳ Chưa làm | – |
+| 1.3 | Function | `Divide`, `Sum`, `Counter`, `Trace` (defer) | ✅ Xong | 2026-12-11 |
+| 1.4 | Array, Slice, Map | `Stack`, `Dedup`, `Clone` | 👉 Bài kế tiếp | – |
 | 1.5 | String, rune, byte | `Reverse` (tiếng Việt), `RuneCount`, `Join` | ⏳ Chưa làm | – |
 | 1.6 | Pointer | `Swap`, `Increment`, `AppendTo` | ⏳ Chưa làm | – |
 | 1.7 | Struct và Method | `Account` | ⏳ Chưa làm | – |
@@ -130,16 +130,23 @@ Tiến độ tổng: **3/43 bài (~7%)**. Phase 1 đạt 20%.
   - Viết các `if` rời nhau thay vì `else if`, nên số 3 ra cả `"Fizz"` lẫn `"3"`, số 15 bị thêm nhiều lần.
   - Để thân hàm rỗng làm package không build được (`missing return`).
 
+### 1.3 Function (2026-12-11): đạt
+- `go test`, `go vet`, `gofmt` đều sạch.
+- Nắm: trả nhiều giá trị `(T, error)`, variadic (`nums ...int`, `xs...`), closure giữ state (mỗi lần gọi `Counter()` có biến riêng), `defer` + `*log = append(*log, ...)`.
+- Điểm đã sửa theo review: bỏ `else` sau `return` (early return), message lỗi viết thường (`"cannot divide by 0"`).
+
 ## Điểm cần nhớ (rút ra từ bài đã làm)
 1. Hằng số untyped chia nhau cho ra số nguyên nếu **cả hai vế đều là hằng**. Chỉ khi dính vào biến `float64` thì mới tính float.
 2. Test pass chưa chắc code đúng: luôn thử thêm một điểm dữ liệu thứ hai.
 3. `panic` dành cho lỗi lập trình, không phải lỗi nghiệp vụ. Sẽ học kỹ ở bài 1.9.
 4. Chuỗi các nhánh loại trừ nhau phải nối bằng `else if` (hoặc `switch`), và nhánh cụ thể nhất (chia hết 15) đặt trước.
 5. Go không nội suy biến trong chuỗi (`"$i"` sai): dùng `strconv.Itoa` hoặc `fmt.Sprintf`. Không dùng `string(i)` để đổi số sang chuỗi.
+6. Khi nhánh `if` đã `return` thì không cần `else`. Message lỗi Go viết thường, không dấu chấm câu.
+7. `append` có thể tạo slice mới, nên qua con trỏ phải gán lại: `*log = append(*log, x)`. `defer` vẫn chạy khi hàm panic.
 
 ## Việc tiếp theo
-1. **1.3** (`p1-basics/l03-functions/`): hàm.
-2. Sau đó lần lượt 1.4 → 1.10, rồi `p1-basics/PROJECT.md` (Todo CLI).
+1. **1.4** (`p1-basics/l04-collections/`): array, slice, map.
+2. Sau đó lần lượt 1.5 → 1.10, rồi `p1-basics/PROJECT.md` (Todo CLI).
 3. Mốc gần: xong Phase 1 trước khi sang Phase 2 (dự kiến sau ~2 tuần học).
 
 ## Cách tự kiểm tra tiến độ
