@@ -7,7 +7,7 @@
 | Phase | Nội dung | Bài xong | Trạng thái |
 |---|---|---|---|
 | 0 | Setup | 1/1 (Go 1.26.6 đã cài) | ✅ Xong |
-| 1 | Ngôn ngữ cốt lõi | 3/10 | 🚧 Đang học |
+| 1 | Ngôn ngữ cốt lõi | 4/10 | 🚧 Đang học |
 | 2 | Trung cấp | 0/4 | ⏳ Chưa bắt đầu |
 | 3 | Concurrency | 0/6 | ⏳ Chưa bắt đầu |
 | 4 | HTTP API | 0/5 | ⏳ Chưa bắt đầu |
@@ -18,7 +18,7 @@
 
 🎓 Chứng nhận khi xong khoá: [CERTIFICATE.md](CERTIFICATE.md)
 
-Tiến độ tổng: **4/43 bài (~9%)**. Phase 1 đạt 30%.
+Tiến độ tổng: **5/43 bài (~12%)**. Phase 1 đạt 40%.
 
 ## Chi tiết từng bài
 
@@ -28,15 +28,15 @@ Tiến độ tổng: **4/43 bài (~9%)**. Phase 1 đạt 30%.
 |---|---|---|---|---|
 | 0 | Setup | `go version`, VSCode + extension Go, Hello World | ✅ Xong | 2026-12-08 |
 
-### Phase 1: Ngôn ngữ cốt lõi (3/10)
+### Phase 1: Ngôn ngữ cốt lõi (4/10)
 
 | Bài | Chủ đề | Bài tập | Trạng thái | Ngày xong |
 |---|---|---|---|---|
 | 1.1 | Biến, kiểu, hằng | `FtoC`, `Weekday` (iota) | ✅ Xong | 2026-12-08 |
 | 1.2 | Control flow | `FizzBuzz`, `WordCount` | ✅ Xong | 2026-12-08 |
 | 1.3 | Function | `Divide`, `Sum`, `Counter`, `Trace` (defer) | ✅ Xong | 2026-12-11 |
-| 1.4 | Array, Slice, Map | `Stack`, `Dedup`, `Clone` | 👉 Bài kế tiếp | – |
-| 1.5 | String, rune, byte | `Reverse` (tiếng Việt), `RuneCount`, `Join` | ⏳ Chưa làm | – |
+| 1.4 | Array, Slice, Map | `Stack`, `Dedup`, `Clone` | ✅ Xong | 2026-12-11 |
+| 1.5 | String, rune, byte | `Reverse` (tiếng Việt), `RuneCount`, `Join` | 👉 Bài kế tiếp | – |
 | 1.6 | Pointer | `Swap`, `Increment`, `AppendTo` | ⏳ Chưa làm | – |
 | 1.7 | Struct và Method | `Account` | ⏳ Chưa làm | – |
 | 1.8 | Interface | `Area/Perimeter`, `TotalArea`, `Describe` | ⏳ Chưa làm | – |
@@ -135,6 +135,15 @@ Tiến độ tổng: **4/43 bài (~9%)**. Phase 1 đạt 30%.
 - Nắm: trả nhiều giá trị `(T, error)`, variadic (`nums ...int`, `xs...`), closure giữ state (mỗi lần gọi `Counter()` có biến riêng), `defer` + `*log = append(*log, ...)`.
 - Điểm đã sửa theo review: bỏ `else` sau `return` (early return), message lỗi viết thường (`"cannot divide by 0"`).
 
+### 1.4 Array, Slice, Map (2026-12-11): đạt
+- `go test`, `go vet`, `gofmt` đều sạch.
+- Nắm: slice = (ptr, len, cap), `make` + `copy` để tạo bản sao độc lập (`b := a` vẫn chia sẻ mảng nền), `map[int]bool` làm tập "đã thấy", stack bằng slice (`s.items[:len-1]`), `slices.Clone`.
+- Lỗi đã gặp và đã sửa:
+  - Gõ sai cú pháp `for _,n;+range s{` và `append((s.items,v))` (thừa ngoặc), làm package không build.
+  - Để thân hàm rỗng (`missing return`), giống lỗi ở bài 1.2.
+  - Comment `// ok=false` đặt nhầm trên `Len` thay vì `Pop`.
+- Làm thêm: `make([]int, 0, len(s))` ở `Dedup` để cấp phát sẵn dung lượng.
+
 ## Điểm cần nhớ (rút ra từ bài đã làm)
 1. Hằng số untyped chia nhau cho ra số nguyên nếu **cả hai vế đều là hằng**. Chỉ khi dính vào biến `float64` thì mới tính float.
 2. Test pass chưa chắc code đúng: luôn thử thêm một điểm dữ liệu thứ hai.
@@ -143,10 +152,12 @@ Tiến độ tổng: **4/43 bài (~9%)**. Phase 1 đạt 30%.
 5. Go không nội suy biến trong chuỗi (`"$i"` sai): dùng `strconv.Itoa` hoặc `fmt.Sprintf`. Không dùng `string(i)` để đổi số sang chuỗi.
 6. Khi nhánh `if` đã `return` thì không cần `else`. Message lỗi Go viết thường, không dấu chấm câu.
 7. `append` có thể tạo slice mới, nên qua con trỏ phải gán lại: `*log = append(*log, x)`. `defer` vẫn chạy khi hàm panic.
+8. `b := a` với slice chỉ chép (ptr, len, cap), không chép dữ liệu. Muốn bản sao độc lập thì `make` + `copy` hoặc `slices.Clone`.
+9. `v, ok := m[k]` để phân biệt key không có với giá trị zero. Method đổi state phải dùng receiver con trỏ (`*Stack`).
 
 ## Việc tiếp theo
-1. **1.4** (`p1-basics/l04-collections/`): array, slice, map.
-2. Sau đó lần lượt 1.5 → 1.10, rồi `p1-basics/PROJECT.md` (Todo CLI).
+1. **1.5** (`p1-basics/l05-strings/`): string, rune, byte.
+2. Sau đó lần lượt 1.6 → 1.10, rồi `p1-basics/PROJECT.md` (Todo CLI).
 3. Mốc gần: xong Phase 1 trước khi sang Phase 2 (dự kiến sau ~2 tuần học).
 
 ## Cách tự kiểm tra tiến độ
